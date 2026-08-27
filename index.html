@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0A0A">
+
+  <!-- SEO -->
+  <title>مطعم الشيف حسن — أشهى المأكولات المصرية | أبو حمص، البحيرة</title>
+  <meta name="description" content="مطعم الشيف حسن في أبو حمص، البحيرة — أفضل الحواوشي، المشويات، الفطير، والكريب في المنطقة. اطلب الآن عبر واتساب.">
+  <meta name="keywords" content="مطعم الشيف حسن, حواوشي, مشويات, فطير, كريب, أبو حمص, البحيرة, مطعم مصري">
+  <meta name="author" content="مطعم الشيف حسن">
+  <link rel="canonical" href="https://chefhassan.menu/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="restaurant">
+  <meta property="og:title" content="مطعم الشيف حسن — أشهى المأكولات المصرية">
+  <meta property="og:description" content="أفضل الحواوشي، المشويات، الفطير والكريب في أبو حمص، البحيرة. اطلب الآن!">
+  <meta property="og:image" content="assets/food/hero_bg.jpg">
+  <meta property="og:locale" content="ar_EG">
+
+  <!-- PWA -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="الشيف حسن">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpg" href="assets/logo/logo.jpg">
+  <link rel="apple-touch-icon" href="assets/logo/logo.jpg">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Preload critical images -->
+  <link rel="preload" as="image" href="assets/food/hero_bg.jpg">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     OFFLINE BANNER
+═══════════════════════════════════════════ -->
+<div id="offline-banner" class="offline-banner" role="alert" style="display:none">
+  <span>📶</span>
+  <span data-i18n="offline_msg">أنت غير متصل بالإنترنت. بعض الميزات قد لا تعمل.</span>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PWA INSTALL BAR
+═══════════════════════════════════════════ -->
+<div id="pwa-install-bar" class="pwa-bar" style="display:none" role="banner">
+  <div class="pwa-bar-content">
+    <img src="assets/logo/logo.jpg" alt="شعار مطعم الشيف حسن" width="36" height="36" class="pwa-icon">
+    <div class="pwa-text">
+      <strong data-i18n="pwa_install">تثبيت التطبيق</strong>
+      <span data-i18n="pwa_install_msg">أضف مطعم الشيف حسن لشاشتك الرئيسية</span>
+    </div>
+  </div>
+  <div class="pwa-actions">
+    <button id="pwa-install-btn" class="btn-gold btn-sm" data-i18n="pwa_install">تثبيت</button>
+    <button id="pwa-dismiss-btn" class="btn-ghost btn-sm" aria-label="إغلاق">✕</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     HEADER / NAVIGATION
+═══════════════════════════════════════════ -->
+<header id="main-header" class="main-header" role="banner">
+  <div class="container nav-container">
+
+    <!-- Logo -->
+    <a href="#hero" class="nav-logo" aria-label="مطعم الشيف حسن - الرئيسية">
+      <img src="assets/logo/logo.jpg" alt="شعار مطعم الشيف حسن" width="48" height="48" class="nav-logo-img">
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">الشيف حسن</span>
+        <span class="nav-logo-sub">مطعم أبو حمص</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+      <a href="#hero"     class="nav-link active" data-i18n="nav_home">الرئيسية</a>
+      <a href="#menu"     class="nav-link" data-i18n="nav_menu">قائمة الطعام</a>
+      <a href="#checkout" class="nav-link" data-i18n="nav_order">اطلب الآن</a>
+      <a href="#reviews"  class="nav-link" data-i18n="nav_reviews">التعليقات</a>
+      <a href="#location" class="nav-link" data-i18n="nav_location">الموقع</a>
+    </nav>
+
+    <!-- Right Actions -->
+    <div class="nav-actions">
+      <!-- Language Switcher -->
+      <div class="lang-switcher" role="group" aria-label="تغيير اللغة">
+        <button class="lang-btn active" data-lang="ar" aria-label="العربية">ع</button>
+        <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+        <button class="lang-btn" data-lang="fr" aria-label="Français">FR</button>
+      </div>
+
+      <!-- Cart Button -->
+      <button class="nav-cart-btn" data-open-cart aria-label="عربة التسوق" id="nav-cart-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span class="cart-badge" aria-live="polite" aria-label="عدد العناصر في السلة">0</span>
+      </button>
+
+      <!-- Hamburger -->
+      <button id="hamburger-btn" class="hamburger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Nav Overlay -->
+<div id="nav-overlay" class="nav-overlay" aria-hidden="true"></div>
+
+<!-- Mobile Nav Drawer -->
+<nav id="mobile-nav" class="mobile-nav" aria-label="القائمة المحمولة" aria-hidden="true">
+  <div class="mobile-nav-header">
+    <img src="assets/logo/logo.jpg" alt="الشيف حسن" width="56" height="56" class="mobile-nav-logo">
+    <div>
+      <div class="mobile-nav-title">مطعم الشيف حسن</div>
+      <div id="restaurant-status" class="restaurant-status status-open">🟢 مفتوح الآن</div>
+    </div>
+  </div>
+  <ul class="mobile-nav-list" role="list">
+    <li><a href="#hero"     class="mobile-nav-link" data-i18n="nav_home">🏠 الرئيسية</a></li>
+    <li><a href="#menu"     class="mobile-nav-link" data-i18n="nav_menu">🍽️ قائمة الطعام</a></li>
+    <li><a href="#checkout" class="mobile-nav-link" data-i18n="nav_order">🛒 اطلب الآن</a></li>
+    <li><a href="#reviews"  class="mobile-nav-link" data-i18n="nav_reviews">⭐ التعليقات</a></li>
+    <li><a href="#location" class="mobile-nav-link" data-i18n="nav_location">📍 الموقع</a></li>
+  </ul>
+  <div class="mobile-nav-footer">
+    <div class="mobile-lang-switcher">
+      <button class="lang-btn active" data-lang="ar">ع</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="fr">FR</button>
+    </div>
+    <a href="tel:01203537771" class="mobile-nav-call">
+      📞 01203537771
+    </a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO SECTION
+═══════════════════════════════════════════ -->
+<section id="hero" class="hero-section" aria-label="الصفحة الرئيسية">
+  <div class="hero-bg">
+    <img src="assets/food/hero_bg.jpg" alt="مطعم الشيف حسن" class="hero-bg-img" loading="eager" fetchpriority="high">
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="hero-particles" aria-hidden="true">
+    <span class="particle">✨</span>
+    <span class="particle">🔥</span>
+    <span class="particle">⭐</span>
+    <span class="particle">🍽️</span>
+    <span class="particle">✨</span>
+    <span class="particle">🌟</span>
+  </div>
+
+  <div class="container hero-content">
+    <div class="hero-badge" aria-label="شارة المطعم">
+      <span class="hero-badge-dot"></span>
+      <span id="restaurant-status-hero" class="hero-status" data-i18n="open_now">🟢 مفتوح الآن</span>
+    </div>
+
+    <h1 class="hero-title">
+      مطعم<br>
+      <span class="hero-title-gold">الشيف حسن</span>
+    </h1>
+
+    <p class="hero-slogan" data-i18n="hero_slogan">عندما تريد الأفضل</p>
+    <p class="hero-subtitle" data-i18n="hero_subtitle">أشهى المأكولات المصرية الأصيلة — مشويات، فطير، حواوشي وأكثر</p>
+
+    <div class="hero-stats" aria-label="إحصاءات المطعم">
+      <div class="hero-stat">
+        <span class="hero-stat-num">+5K</span>
+        <span class="hero-stat-label">عميل سعيد</span>
+      </div>
+      <div class="hero-stat-divider" aria-hidden="true"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">4.9</span>
+        <span class="hero-stat-label">⭐ تقييم</span>
+      </div>
+      <div class="hero-stat-divider" aria-hidden="true"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">+15</span>
+        <span class="hero-stat-label">سنة خبرة</span>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#menu" class="btn-gold btn-hero" id="hero-order-btn">
+        🍽️ <span data-i18n="nav_menu">شاهد القائمة</span>
+      </a>
+      <a href="https://wa.me/201016424710" target="_blank" rel="noopener noreferrer" class="btn-whatsapp btn-hero" id="hero-whatsapp-btn" aria-label="تواصل عبر واتساب">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.118.553 4.107 1.522 5.836L0 24l6.336-1.501A11.926 11.926 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.854 0-3.595-.5-5.095-1.373l-.365-.218-3.765.891.947-3.663-.239-.377A9.954 9.954 0 012 12C2 6.478 6.478 2 12 2s10 4.478 10 10-4.478 10-10 10z"/>
+        </svg>
+        <span data-i18n="hero_whatsapp">واتساب</span>
+      </a>
+      <a href="tel:01203537771" class="btn-outline btn-hero" id="hero-call-btn">
+        📞 <span data-i18n="hero_call">اتصل بنا</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="hero-scroll-indicator" aria-hidden="true">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FEATURES STRIP
+═══════════════════════════════════════════ -->
+<section class="features-strip" aria-label="مميزاتنا">
+  <div class="container features-grid">
+    <div class="feature-item">
+      <span class="feature-icon">🔥</span>
+      <span class="feature-text">مشويات فحم طازجة</span>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">🚀</span>
+      <span class="feature-text">توصيل سريع</span>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">👨‍🍳</span>
+      <span class="feature-text">شيف متخصص</span>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">✅</span>
+      <span class="feature-text">مكونات طازجة يومياً</span>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">💬</span>
+      <span class="feature-text">طلب عبر واتساب</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     MENU SECTION
+═══════════════════════════════════════════ -->
+<section id="menu" class="section-pad" aria-labelledby="menu-heading">
+  <div class="container">
+
+    <div class="section-title">
+      <div class="gold-line" aria-hidden="true"></div>
+      <h2 id="menu-heading" data-i18n="menu_title">قائمة الطعام</h2>
+      <p data-i18n="hero_subtitle">أشهى المأكولات المصرية الأصيلة</p>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="menu-search-wrap" role="search">
+      <label for="menu-search" class="sr-only" data-i18n="search_placeholder">بحث</label>
+      <div class="search-input-wrap">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input
+          type="search"
+          id="menu-search"
+          class="menu-search"
+          placeholder="ابحث عن وجبتك المفضلة..."
+          autocomplete="off"
+          aria-label="البحث في القائمة"
+        >
+      </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div id="category-tabs" class="category-tabs" role="tablist" aria-label="تصفية الأصناف">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menu-grid" class="menu-grid" role="list" aria-label="قائمة الأصناف">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- No Results -->
+    <div id="menu-no-results" class="no-results" style="display:none" aria-live="polite">
+      <div class="no-results-icon" aria-hidden="true">🍽️</div>
+      <p data-i18n="no_results">لم نجد هذه الوجبة</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CART DRAWER (Side Panel)
+═══════════════════════════════════════════ -->
+<div id="cart-overlay" class="cart-overlay" aria-hidden="true"></div>
+
+<aside id="cart-drawer" class="cart-drawer" aria-label="سلة التسوق" aria-hidden="true" role="dialog">
+  <div class="cart-drawer-header">
+    <h2 class="cart-drawer-title" data-i18n="cart_title">🛒 طلبك</h2>
+    <button id="close-cart-drawer" class="close-drawer-btn" aria-label="إغلاق سلة التسوق">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Cart Items -->
+  <div id="cart-items" class="cart-items-list" aria-live="polite"></div>
+
+  <!-- Empty State -->
+  <div id="cart-empty" class="cart-empty" style="display:none">
+    <div class="cart-empty-icon" aria-hidden="true">🛒</div>
+    <p data-i18n="cart_empty">لا توجد عناصر في طلبك بعد</p>
+    <button class="btn-gold btn-sm" onclick="document.getElementById('close-cart-drawer').click(); document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+      تصفح القائمة
+    </button>
+  </div>
+
+  <!-- Cart Footer -->
+  <div id="cart-footer" class="cart-drawer-footer" style="display:none">
+    <div class="cart-totals">
+      <div class="cart-row">
+        <span data-i18n="cart_total">الإجمالي</span>
+        <span id="cart-subtotal" class="cart-amount">0 ج.م</span>
+      </div>
+      <div class="cart-row">
+        <span data-i18n="delivery_fee">رسوم التوصيل</span>
+        <span id="cart-delivery-fee" class="cart-amount cart-fee">مجاني</span>
+      </div>
+      <div class="cart-row cart-total-row">
+        <span data-i18n="final_total">الإجمالي النهائي</span>
+        <span id="cart-total" class="cart-amount cart-grand-total">0 ج.م</span>
+      </div>
+    </div>
+    <a href="#checkout" class="btn-gold btn-checkout" id="cart-checkout-btn" onclick="document.getElementById('close-cart-drawer').click()">
+      <span data-i18n="cart_checkout">إتمام الطلب</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+      </svg>
+    </a>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════════════════
+     CHECKOUT SECTION
+═══════════════════════════════════════════ -->
+<section id="checkout" class="section-pad checkout-section" aria-labelledby="checkout-heading">
+  <div class="container checkout-grid">
+
+    <!-- Checkout Form -->
+    <div class="checkout-form-wrap">
+      <div class="section-title" style="text-align:right; margin-bottom:32px">
+        <div class="gold-line" aria-hidden="true"></div>
+        <h2 id="checkout-heading" data-i18n="checkout_title">تفاصيل الطلب</h2>
+      </div>
+
+      <!-- Delivery Method -->
+      <fieldset class="delivery-method-fieldset">
+        <legend class="fieldset-legend" data-i18n="delivery_method">طريقة الاستلام</legend>
+        <div class="delivery-options">
+          <label class="delivery-option" for="delivery-method-delivery">
+            <input type="radio" id="delivery-method-delivery" name="delivery-method" value="delivery" checked>
+            <div class="delivery-option-card">
+              <span class="delivery-option-icon">🚚</span>
+              <span class="delivery-option-label" data-i18n="delivery_home">توصيل للمكان المحدد</span>
+            </div>
+          </label>
+          <label class="delivery-option" for="delivery-method-pickup">
+            <input type="radio" id="delivery-method-pickup" name="delivery-method" value="pickup">
+            <div class="delivery-option-card">
+              <span class="delivery-option-icon">🏪</span>
+              <span class="delivery-option-label" data-i18n="pickup">استلام من المطعم</span>
+            </div>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Customer Info -->
+      <div class="form-group">
+        <label for="checkout-name" class="form-label" data-i18n="full_name">الاسم الكامل</label>
+        <input type="text" id="checkout-name" class="form-input" placeholder="مثال: أحمد محمد" autocomplete="name" required aria-required="true">
+      </div>
+
+      <div class="form-group">
+        <label for="checkout-phone" class="form-label" data-i18n="phone_number">رقم الهاتف</label>
+        <input type="tel" id="checkout-phone" class="form-input" placeholder="01xxxxxxxxx" autocomplete="tel" dir="ltr" required aria-required="true">
+      </div>
+
+      <!-- Address (delivery only) -->
+      <div id="address-section">
+        <div class="form-group">
+          <label for="checkout-address" class="form-label" data-i18n="address">العنوان</label>
+          <input type="text" id="checkout-address" class="form-input" placeholder="مثال: شارع النيل، بجوار البنك، شقة 5" autocomplete="street-address" aria-required="true">
+        </div>
+      </div>
+
+      <!-- GPS Location -->
+      <div id="location-section">
+        <div class="form-group">
+          <label class="form-label" data-i18n="location">موقعك الحالي (اختياري)</label>
+          <button id="detect-location-btn" class="btn-outline btn-location" type="button">
+            📍 <span data-i18n="detect_location">حدد موقعي الحالي</span>
+          </button>
+          <div id="location-result" class="location-result" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Order Notes -->
+      <div class="form-group">
+        <label for="checkout-notes" class="form-label" data-i18n="order_notes">ملاحظات إضافية</label>
+        <textarea id="checkout-notes" class="form-textarea" rows="3" placeholder="أي تعليمات خاصة للطلب..."></textarea>
+      </div>
+
+      <!-- Submit Button -->
+      <button id="confirm-order-btn" class="btn-gold btn-submit btn-whatsapp-submit" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.118.553 4.107 1.522 5.836L0 24l6.336-1.501A11.926 11.926 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.854 0-3.595-.5-5.095-1.373l-.365-.218-3.765.891.947-3.663-.239-.377A9.954 9.954 0 012 12C2 6.478 6.478 2 12 2s10 4.478 10 10-4.478 10-10 10z"/>
+        </svg>
+        <span data-i18n="confirm_order">تأكيد وإرسال عبر واتساب</span>
+      </button>
+    </div>
+
+    <!-- Order Summary Sidebar -->
+    <div class="checkout-sidebar">
+      <div class="checkout-sidebar-inner">
+        <h3 class="sidebar-title" data-i18n="cart_title">🛒 ملخص الطلب</h3>
+
+        <div id="cart-items-sidebar" class="sidebar-cart-placeholder">
+          <p style="color: var(--text-muted); text-align:center; padding: 20px">
+            أضف وجبات من القائمة لتظهر هنا
+          </p>
+        </div>
+
+        <div class="sidebar-totals">
+          <div class="cart-row">
+            <span data-i18n="cart_total">الإجمالي</span>
+            <span id="cart-subtotal-2" class="cart-amount">0 ج.م</span>
+          </div>
+          <div class="cart-row">
+            <span data-i18n="delivery_fee">رسوم التوصيل</span>
+            <span id="cart-delivery-fee-2" class="cart-fee">مجاني</span>
+          </div>
+          <div class="cart-row cart-total-row">
+            <span data-i18n="final_total">الإجمالي النهائي</span>
+            <span id="cart-total-2" class="cart-grand-total">0 ج.م</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order History -->
+      <div class="order-history-wrap">
+        <h3 class="sidebar-title" data-i18n="order_history">📜 سجل الطلبات</h3>
+        <div id="order-history-list">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     REVIEWS SECTION
+═══════════════════════════════════════════ -->
+<section id="reviews" class="section-pad reviews-section" aria-labelledby="reviews-heading">
+  <div class="container">
+
+    <div class="section-title">
+      <div class="gold-line" aria-hidden="true"></div>
+      <h2 id="reviews-heading" data-i18n="reviews_title">آراء عملائنا</h2>
+      <p>ماذا يقول عملاؤنا الكرام</p>
+    </div>
+
+    <!-- Rating Stats -->
+    <div id="rating-stats" class="rating-stats" aria-label="إحصاءات التقييم">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Reviews List -->
+    <div id="reviews-list" class="reviews-grid" aria-live="polite" aria-label="قائمة التعليقات">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Load More -->
+    <div class="load-more-wrap">
+      <button id="load-more-reviews" class="btn-outline" style="display:none" data-i18n="load_more">
+        عرض المزيد
+      </button>
+    </div>
+
+    <!-- Write Review Form -->
+    <div class="review-form-wrap">
+      <h3 class="review-form-title" data-i18n="write_review">💬 اكتب تعليقاً</h3>
+      <form id="review-form" class="review-form" novalidate aria-label="نموذج التعليق">
+        <div class="form-group">
+          <label for="review-name" class="form-label" data-i18n="your_name">اسمك</label>
+          <input type="text" id="review-name" class="form-input" placeholder="اسمك" required aria-required="true" maxlength="80">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-i18n="your_rating">تقييمك</label>
+          <div class="stars stars-interactive" role="group" aria-label="اختر التقييم">
+            <input type="radio" name="rating-new" id="star-5-new" value="5" class="star-input">
+            <label for="star-5-new" class="star" aria-label="5 نجوم">★</label>
+            <input type="radio" name="rating-new" id="star-4-new" value="4" class="star-input">
+            <label for="star-4-new" class="star" aria-label="4 نجوم">★</label>
+            <input type="radio" name="rating-new" id="star-3-new" value="3" class="star-input">
+            <label for="star-3-new" class="star" aria-label="3 نجوم">★</label>
+            <input type="radio" name="rating-new" id="star-2-new" value="2" class="star-input">
+            <label for="star-2-new" class="star" aria-label="نجمتان">★</label>
+            <input type="radio" name="rating-new" id="star-1-new" value="1" class="star-input">
+            <label for="star-1-new" class="star" aria-label="نجمة واحدة">★</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="review-comment" class="form-label" data-i18n="your_review">تعليقك</label>
+          <textarea id="review-comment" class="form-textarea" rows="4" placeholder="شاركنا تجربتك..." required aria-required="true" maxlength="500"></textarea>
+        </div>
+
+        <button type="submit" class="btn-gold" id="submit-review-btn" data-i18n="submit_review">
+          إرسال التعليق ✈️
+        </button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FAVORITES SECTION
+═══════════════════════════════════════════ -->
+<section id="favorites" class="section-pad favorites-section" aria-labelledby="favorites-heading">
+  <div class="container">
+    <div class="section-title">
+      <div class="gold-line" aria-hidden="true"></div>
+      <h2 id="favorites-heading" data-i18n="favorites_title">المفضلة ❤️</h2>
+    </div>
+    <div id="favorites-list" class="menu-grid" aria-label="الوجبات المفضلة" aria-live="polite">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     LOCATION SECTION
+═══════════════════════════════════════════ -->
+<section id="location" class="section-pad location-section" aria-labelledby="location-heading">
+  <div class="container">
+
+    <div class="section-title">
+      <div class="gold-line" aria-hidden="true"></div>
+      <h2 id="location-heading" data-i18n="location_title">موقعنا</h2>
+      <p data-i18n="location_address">البحيرة، أبو حمص، الشارع الكبير</p>
+    </div>
+
+    <div class="location-grid">
+      <!-- Map Embed -->
+      <div class="location-map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3427.0!2d30.311417!3d31.101821!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z2YXYt9i52YUg2KfZhNi02JPZgSDYrdiz2Yc!5e0!3m2!1sar!2seg!4v1!5m2!1sar!2seg"
+          width="100%"
+          height="350"
+          style="border:0; border-radius: var(--radius-lg);"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="موقع مطعم الشيف حسن"
+          aria-label="خريطة موقع المطعم"
+        ></iframe>
+      </div>
+
+      <!-- Location Info -->
+      <div class="location-info">
+        <div class="location-card">
+          <div class="location-icon" aria-hidden="true">📍</div>
+          <div>
+            <h3>العنوان</h3>
+            <p data-i18n="location_address">البحيرة، أبو حمص، الشارع الكبير</p>
+          </div>
+        </div>
+
+        <div class="location-card">
+          <div class="location-icon" aria-hidden="true">🕐</div>
+          <div>
+            <h3>أوقات العمل</h3>
+            <p>كل الأيام: ٩ صباحاً — ٢ فجراً</p>
+          </div>
+        </div>
+
+        <div class="location-card">
+          <div class="location-icon" aria-hidden="true">📞</div>
+          <div>
+            <h3>تواصل معنا</h3>
+            <a href="tel:01203537771" class="location-phone" dir="ltr">01203537771</a>
+          </div>
+        </div>
+
+        <div class="location-actions">
+          <a href="https://maps.apple.com/place?coordinate=31.101821,30.311417&name=مطعم الشيف حسن"
+             target="_blank" rel="noopener noreferrer"
+             class="btn-gold" id="open-apple-maps-btn" data-i18n="open_maps">
+            🗺️ Apple Maps
+          </a>
+          <a href="https://www.google.com/maps?q=31.101821,30.311417"
+             target="_blank" rel="noopener noreferrer"
+             class="btn-outline" id="open-google-maps-btn">
+            📍 Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer class="main-footer" role="contentinfo">
+  <div class="container footer-content">
+
+    <div class="footer-brand">
+      <img src="assets/logo/logo.jpg" alt="شعار مطعم الشيف حسن" width="60" height="60" class="footer-logo">
+      <div class="footer-brand-info">
+        <h3 class="footer-brand-name">مطعم الشيف حسن</h3>
+        <p class="footer-brand-tagline">عندما تريد الأفضل</p>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <nav aria-label="روابط التذييل">
+        <a href="#hero">الرئيسية</a>
+        <a href="#menu">القائمة</a>
+        <a href="#checkout">اطلب الآن</a>
+        <a href="#reviews">التعليقات</a>
+        <a href="#location">الموقع</a>
+      </nav>
+    </div>
+
+    <div class="footer-contact">
+      <a href="https://wa.me/201016424710" target="_blank" rel="noopener noreferrer" class="footer-social footer-wa" aria-label="واتساب">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.118.553 4.107 1.522 5.836L0 24l6.336-1.501A11.926 11.926 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.854 0-3.595-.5-5.095-1.373l-.365-.218-3.765.891.947-3.663-.239-.377A9.954 9.954 0 012 12C2 6.478 6.478 2 12 2s10 4.478 10 10-4.478 10-10 10z"/>
+        </svg>
+      </a>
+      <a href="tel:01203537771" class="footer-social footer-phone" aria-label="اتصل بنا">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7a2 2 0 011.72 2z"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="footer-bottom">
+      <p data-i18n="footer_rights">© 2026 مطعم الشيف حسن — جميع الحقوق محفوظة</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     FLOATING BUTTONS
+═══════════════════════════════════════════ -->
+<!-- WhatsApp Float -->
+<a href="https://wa.me/201016424710" target="_blank" rel="noopener noreferrer"
+   class="float-whatsapp" id="float-whatsapp-btn"
+   aria-label="تواصل عبر واتساب">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.118.553 4.107 1.522 5.836L0 24l6.336-1.501A11.926 11.926 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.854 0-3.595-.5-5.095-1.373l-.365-.218-3.765.891.947-3.663-.239-.377A9.954 9.954 0 012 12C2 6.478 6.478 2 12 2s10 4.478 10 10-4.478 10-10 10z"/>
+  </svg>
+  <span class="float-label">واتساب</span>
+</a>
+
+<!-- Scroll To Top -->
+<button id="scroll-top-btn" class="scroll-top-btn" aria-label="العودة للأعلى" style="opacity:0; pointer-events:none">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+    <polyline points="18 15 12 9 6 15"/>
+  </svg>
+</button>
+
+<!-- Mobile Cart Float -->
+<button class="mobile-cart-float" data-open-cart aria-label="فتح سلة التسوق" id="mobile-cart-float-btn">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+    <line x1="3" y1="6" x2="21" y2="6"/>
+    <path d="M16 10a4 4 0 01-8 0"/>
+  </svg>
+  <span class="cart-badge" aria-live="polite">0</span>
+</button>
+
+<!-- ═══════════════════════════════════════════
+     ORDER SUCCESS MODAL
+═══════════════════════════════════════════ -->
+<div id="order-success-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="تم الطلب بنجاح" style="display:none" aria-hidden="true">
+  <div class="modal-box success-modal">
+    <div class="modal-success-icon" aria-hidden="true">✅</div>
+    <h2 class="modal-title" data-i18n="order_success">تم تجهيز طلبك بنجاح!</h2>
+    <div class="order-num-wrap">
+      <span>رقم الطلب:</span>
+      <strong class="order-num-display" aria-live="polite">CH-2026-00001</strong>
+    </div>
+    <p data-i18n="order_redirect">سيتم تحويلك الآن إلى واتساب لإرسال الطلب.</p>
+    <div class="modal-actions">
+      <button id="close-success-modal" class="btn-gold">
+        حسناً ✓
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox is built dynamically by js/lightbox.js -->
+
+<!-- ═══════════════════════════════════════════
+     TOAST NOTIFICATIONS
+═══════════════════════════════════════════ -->
+<div id="toast-container" class="toast-container" role="region" aria-label="الإشعارات" aria-live="polite" aria-atomic="false"></div>
+
+<!-- ═══════════════════════════════════════════
+     SCRIPTS (order matters)
+═══════════════════════════════════════════ -->
+<script src="js/data.js"></script>
+<script src="js/language.js"></script>
+<script src="js/toast.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/favorites.js"></script>
+<script src="js/location.js"></script>
+<script src="js/lightbox.js"></script>
+<script src="js/whatsapp.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/reviews.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/checkout.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
